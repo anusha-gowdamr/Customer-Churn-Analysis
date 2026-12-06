@@ -1,4 +1,5 @@
 Customer Churn Prediction
+End-to-End customer churn analysis using Python, SQL and PowerBI
 
 1. Project Overview
 
@@ -79,3 +80,6 @@ The application predicts whether a telecom customer is likely to churn or stay, 
 10. Conclusion
 
 This project demonstrates how Machine Learning can be applied to telecom customer churn prediction. It combines data analysis, model development, evaluation and interactive application development into one complete project.
+# Customer-Churn-Analysis
+End-to-end customer churn analysis using Python, SQL and Power BI
+
