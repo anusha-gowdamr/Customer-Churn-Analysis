@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.DS_Store
+
+# Dataset files
+Data/*.csv
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3

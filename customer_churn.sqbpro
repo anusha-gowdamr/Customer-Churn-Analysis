@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="customer_churn.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2946"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="customers" custom_title="0" dock_id="2" table="4,9:maincustomers"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000002fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000ffffffff0000011800ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">SELECT COUNT(*) AS total_customers
+
+FROM customers;
+
+
+
+SELECT *
+
+FROM customers
+
+LIMIT 10;
+
+
+
+SELECT churn,
+
+COUNT(*) AS customer_count
+
+FROM customers
+
+GROUP BY churn;
+
+
+
+SELECT
+
+    Contract,
+
+
+
+    COUNT(*) AS total_customers,
+
+
+
+    SUM(
+
+        CASE
+
+            WHEN Churn = 'Yes' THEN 1
+
+            ELSE 0
+
+        END
+
+    ) AS churned_customers,
+
+
+
+    ROUND(
+
+        100.0 * SUM(
+
+            CASE
+
+                WHEN Churn = 'Yes' THEN 1
+
+                ELSE 0
+
+            END
+
+        ) / COUNT(*),
+
+        2
+
+    ) AS churn_rate
+
+
+
+FROM customers
+
+
+
+GROUP BY Contract
+
+
+
+ORDER BY churn_rate DESC;
+
+
+
+SELECT
+
+    PaymentMethod,
+
+
+
+    COUNT(*) AS total_customers,
+
+
+
+    SUM(
+
+        CASE
+
+            WHEN Churn = 'Yes' THEN 1
+
+            ELSE 0
+
+        END
+
+    ) AS churned_customers,
+
+
+
+    ROUND(
+
+        100.0 * SUM(
+
+            CASE
+
+                WHEN Churn = 'Yes' THEN 1
+
+                ELSE 0
+
+            END
+
+        ) / COUNT(*),
+
+        2
+
+    ) AS churn_rate
+
+
+
+FROM customers
+
+
+
+GROUP BY PaymentMethod
+
+
+
+ORDER BY churn_rate DESC;
+
+
+
+SELECT
+
+    CASE
+
+        WHEN tenure &lt;= 12 THEN '0-12 Months'
+
+        WHEN tenure &lt;= 24 THEN '13-24 Months'
+
+        WHEN tenure &lt;= 48 THEN '25-48 Months'
+
+        ELSE '49-72 Months'
+
+    END AS tenure_group,
+
+
+
+    COUNT(*) AS total_customers,
+
+
+
+    SUM(
+
+        CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END
+
+    ) AS churned_customers,
+
+
+
+    ROUND(
+
+        100.0 * SUM(
+
+            CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END
+
+        ) / COUNT(*),
+
+        2
+
+    ) AS churn_rate
+
+
+
+FROM customers
+
+
+
+GROUP BY tenure_group
+
+
+
+ORDER BY churn_rate DESC;
+
+
+
+SELECT
+
+    Churn,
+
+
+
+    ROUND(AVG(MonthlyCharges), 2)
+
+        AS average_monthly_charges,
+
+
+
+    ROUND(AVG(TotalCharges), 2)
+
+        AS average_total_charges
+
+
+
+FROM customers
+
+
+
+GROUP BY Churn;
+
+
+
+SELECT
+
+    InternetService,
+
+
+
+    COUNT(*) AS total_customers,
+
+
+
+    SUM(
+
+        CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END
+
+    ) AS churned_customers,
+
+
+
+    ROUND(
+
+        100.0 * SUM(
+
+            CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END
+
+        ) / COUNT(*),
+
+        2
+
+    ) AS churn_rate
+
+
+
+FROM customers
+
+
+
+GROUP BY InternetService
+
+
+
+ORDER BY churn_rate DESC;
+
+
+
+WITH customer_segments AS (
+
+
+
+    SELECT
+
+        Contract,
+
+        InternetService,
+
+        PaymentMethod,
+
+
+
+        COUNT(*) AS total_customers,
+
+
+
+        SUM(
+
+            CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END
+
+        ) AS churned_customers
+
+
+
+    FROM customers
+
+
+
+    GROUP BY
+
+        Contract,
+
+        InternetService,
+
+        PaymentMethod
+
+)
+
+
+
+SELECT
+
+    Contract,
+
+    InternetService,
+
+    PaymentMethod,
+
+    total_customers,
+
+    churned_customers,
+
+
+
+    ROUND(
+
+        100.0 * churned_customers / total_customers,
+
+        2
+
+    ) AS churn_rate
+
+
+
+FROM customer_segments
+
+
+
+WHERE total_customers &gt;= 30
+
+
+
+ORDER BY churn_rate DESC;
+
+
+
+WITH contract_churn AS (
+
+
+
+    SELECT
+
+        Contract,
+
+
+
+        ROUND(
+
+            100.0 * SUM(
+
+                CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END
+
+            ) / COUNT(*),
+
+            2
+
+        ) AS churn_rate
+
+
+
+    FROM customers
+
+
+
+    GROUP BY Contract
+
+)
+
+
+
+SELECT
+
+    Contract,
+
+    churn_rate,
+
+
+
+    RANK() OVER (
+
+        ORDER BY churn_rate DESC
+
+    ) AS churn_rank
+
+
+
+FROM contract_churn;</sql><current_tab id="0"/></tab_sql></sqlb_project>
