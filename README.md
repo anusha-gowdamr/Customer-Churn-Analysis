@@ -57,8 +57,17 @@ The dashboard is intended to present:
 - Churn patterns based on customer categories.
 - Key business insights through interactive visualizations.
 
-Dashboard Preview: ![Customer Churn Power BI Dashboard](dashboard/powerbi_dashboard.png)
 Dashboard file: "dashboard/Customer_Churn_Dashboard.pbix"
+
+📊 Dashboard Preview
+
+Dashboard - Overview
+"Power BI Dashboard 1" (dashboard/powerbi%20dashboard1.png)
+Dashboard - Detailed Analysis
+"Power BI Dashboard 2" (dashboard/powerbi%20dashboard2.png)
+
+📥 Download Power BI Dashboard
+"Click here to download the Power BI Dashboard" (dashboard/Customer_churn_analysis.pbix)
 
 🤖 Machine Learning Model Performance
 
