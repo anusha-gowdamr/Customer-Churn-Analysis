@@ -1,85 +1,151 @@
-Customer Churn Prediction
-End-to-End customer churn analysis using Python, SQL and PowerBI
+📊 Customer Churn Analysis & Prediction
 
-1. Project Overview
+An End-to-End Data Analytics and Machine Learning Project using Python, SQL, and Power BI.
 
-Customer Churn Prediction is a Machine Learning project that predicts whether a telecom customer is likely to leave the company.
+📌 Project Overview
 
-The project uses customer information, service details, contract information and billing details to predict customer churn.
+Customer Churn Analysis is a data analytics and machine learning project focused on identifying customers who are likely to leave a telecom company.
 
-2. Project Objectives
+This project analyzes customer information, service usage, contract details, and billing information to understand churn patterns and support better business decisions.
 
-- Analyze customer churn patterns.
+🎯 Project Objectives
+
+- Understand customer churn behaviour.
 - Clean and preprocess customer data.
 - Perform Exploratory Data Analysis (EDA).
-- Train a Machine Learning classification model.
-- Evaluate model performance.
-- Develop an interactive Streamlit application for churn prediction.
+- Identify important factors influencing customer churn.
+- Analyze customer data using SQL.
+- Build an interactive Power BI dashboard.
+- Develop a Machine Learning model to predict customer churn.
+- Provide business recommendations to improve customer retention.
 
-3. Technologies Used
+🛠️ Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Joblib
-- Streamlit
-- SQL
+Technology| Purpose
+Python| Data analysis and machine learning
+Pandas & NumPy| Data cleaning and manipulation
+Matplotlib & Seaborn| Data visualization
+SQL| Database queries and analysis
+Power BI| Interactive dashboard development
+Scikit-learn| Machine learning
+Streamlit| Interactive prediction application
+Jupyter Notebook| Development and analysis
 
-4. Project Workflow
+🔄 Project Workflow
 
 1. Data Collection
-2. Data Cleaning
-3. Exploratory Data Analysis
-4. Feature Engineering
-5. Data Encoding
-6. Model Training
-7. Model Evaluation
-8. Model Saving
-9. Streamlit Application Development
-10. Customer Churn Prediction
+2. Data Cleaning and Preprocessing
+3. Exploratory Data Analysis (EDA)
+4. Data Visualization
+5. SQL-Based Analysis
+6. Feature Engineering
+7. Data Encoding
+8. Machine Learning Model Training
+9. Model Evaluation
+10. Power BI Dashboard Development
+11. Customer Churn Prediction
+12. Business Insights and Recommendations
 
-5. Model Performance
+📈 Power BI Dashboard
 
-Metric| Score
+An interactive Power BI dashboard is developed to visualize customer churn patterns and help understand customer behaviour.
+
+The dashboard is intended to present:
+
+- Overall customer churn analysis.
+- Customer churn across different tenure groups.
+- Churn patterns based on customer categories.
+- Key business insights through interactive visualizations.
+
+Dashboard file: "dashboard/Customer_Churn_Dashboard.pbix"
+
+🤖 Machine Learning Model Performance
+
+The project evaluates the churn prediction model using the following metrics:
+
+Evaluation Metric| Score
 Accuracy| 75.94%
 Precision| 53.14%
 Recall| 79.14%
 F1 Score| 63.59%
 
-6. Confusion Matrix
+Confusion Matrix
 
-| Predicted No| Predicted Yes
-Actual No| 774| 261
-Actual Yes| 78| 296
+Actual / Predicted| No Churn| Churn
+No Churn| 774| 261
+Churn| 78| 296
 
-7. Application Features
+💡 Key Business Recommendations
 
-- Customer information input.
-- Interactive churn prediction.
-- Churn probability display.
-- Customer churn analytics dashboard.
-- Visual representation of model performance.
+- Identify customers who have a high likelihood of leaving.
+- Improve customer satisfaction and service quality.
+- Develop customer loyalty and retention programs.
+- Provide personalized offers to at-risk customers.
+- Monitor churn patterns regularly using dashboards.
 
-8. How to Run the Project
+📁 Project Structure
 
-Install the required libraries:
+Customer-Churn-Analysis/
+│
+├── dashboard/
+│   └── Customer_Churn_Dashboard.pbix
+│
+├── data/
+│
+├── notebooks/
+│
+├── reports/
+│
+├── sql/
+│
+├── 01_data_cleanin.ipynb
+├── 07_churn_prediction.ipynb
+├── app.py
+├── requirements.txt
+├── best_churn_model.pkl
+├── customer_churn_model.pkl
+├── model_features.pkl
+├── customer_churn.sqbpro
+├── LICENSE
+└── README.md
 
-pip install pandas numpy matplotlib seaborn scikit-learn streamlit joblib
+⚙️ How to Run the Project
 
-Run the application:
+1. Clone the repository
+
+git clone https://github.com/anusha-gowdamr/Customer-Churn-Analysis.git
+
+2. Navigate to the project folder
+
+cd Customer-Churn-Analysis
+
+3. Install dependencies
+
+pip install -r requirements.txt
+
+4. Run the Streamlit application
 
 python -m streamlit run app.py
 
-9. Expected Outcome
+🏁 Conclusion
 
-The application predicts whether a telecom customer is likely to churn or stay, helping businesses understand customer retention patterns.
+This project demonstrates the application of Data Analytics, SQL, Power BI, and Machine Learning in solving a real-world business problem.
 
-10. Conclusion
+It helps identify customer churn patterns, predict potential customer loss, and generate meaningful insights that can support business decision-making and customer retention strategies.
 
-This project demonstrates how Machine Learning can be applied to telecom customer churn prediction. It combines data analysis, model development, evaluation and interactive application development into one complete project.
-# Customer-Churn-Analysis
-End-to-end customer churn analysis using Python, SQL and Power BI
+🚀 Future Enhancements
 
+- Implement real-time churn prediction.
+- Improve model performance through advanced algorithms.
+- Integrate automated customer retention recommendations.
+- Enhance dashboard interactivity and reporting.
+
+👩‍💻 Author
+
+Anusha Gowda
+
+GitHub: "anusha-gowdamr" (https://github.com/anusha-gowdamr)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
